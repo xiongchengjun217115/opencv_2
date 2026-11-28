@@ -41,13 +41,13 @@ int main()
 
         cv::perspectiveTransform(p, original_p, M_inv);
 
-        cv::circle(result, original_p[0], 12,
+        cv::circle(result, original_p[0], 10,
                    cv::Scalar(0, 255, 0), 2);
     }
     cv::Rect right_roi(550, 0, img.cols - 550, img.rows);
     cv::Mat right_img = img(right_roi);
     cv::Mat right_gray;
-    cv::cvtColor(right_img, right_gray, cv::COLOR_BGR2GRAY);
+    cv::cvtColor(img, right_gray, cv::COLOR_BGR2GRAY);
     cv::GaussianBlur(right_gray, right_gray, cv::Size(3, 3), 1.2);
 
     std::vector<cv::Vec3f> right_circles;
@@ -58,16 +58,17 @@ int main()
 
     for (const auto &circle : right_circles)
     {
-        cv::Point center(
-            cvRound(circle[0]) + right_roi.x,
-            cvRound(circle[1]) + right_roi.y);
+        if (circle[0] < 550)
+            continue;
+
+        cv::Point center(cvRound(circle[0]), cvRound(circle[1]));
 
         cv::circle(result, center, cvRound(circle[2]),
                    cv::Scalar(0, 255, 0), 2);
     }
-   // cv::namedWindow("Image1", cv::WINDOW_NORMAL);
+    // cv::namedWindow("Image1", cv::WINDOW_NORMAL);
     cv::namedWindow("Image2", cv::WINDOW_NORMAL);
-  //  cv::imshow("Image1", result2);
+    //  cv::imshow("Image1", result2);
     cv::imshow("Image2", result);
     cv::waitKey(0);
     return 0;
