@@ -11,8 +11,6 @@ int main()
         return -1;
     }
     cv::Mat gray;
-    cv::cvtColor(img, gray, cv::COLOR_BGR2GRAY);
-    cv::GaussianBlur(gray, gray, cv::Size(3, 3), 1.2);
     cv::Point2f src[4] = {
         {20, 120},
         {550, 50},
@@ -26,12 +24,12 @@ int main()
         {0, 1010}};
 
     cv::Mat M = cv::getPerspectiveTransform(src, dst);
-    cv::cvtColor(M, gray, cv::COLOR_BGR2GRAY);
     cv::Mat M_inv = M.inv();
     std::vector<cv::Vec3f> circles;
     cv::Mat result2;
     cv::warpPerspective(img, result2, M, cv::Size(631, 1011));
-
+    cv::cvtColor(img, gray, cv::COLOR_BGR2GRAY);
+    cv::GaussianBlur(gray, gray, cv::Size(3, 3), 1.2);
     cv::HoughCircles(gray, circles, cv::HOUGH_GRADIENT,
                      1.2, 12, 80, 31, 8, 15);
     cv::Mat result = img.clone();
