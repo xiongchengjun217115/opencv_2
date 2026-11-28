@@ -65,9 +65,9 @@ int main()
         cv::circle(result, center, cvRound(circle[2]),
                    cv::Scalar(0, 255, 0), 2);
     }
-    cv::namedWindow("Image1", cv::WINDOW_NORMAL);
+   // cv::namedWindow("Image1", cv::WINDOW_NORMAL);
     cv::namedWindow("Image2", cv::WINDOW_NORMAL);
-    cv::imshow("Image1", result2);
+  //  cv::imshow("Image1", result2);
     cv::imshow("Image2", result);
     cv::waitKey(0);
     return 0;
