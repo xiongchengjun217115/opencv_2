@@ -39,7 +39,7 @@ int main()
     cv::Mat M = cv::getPerspectiveTransform(src, dst);
 
     cv::Mat result2;
-    cv::warpPerspective(img, result2, M, cv::Size(700, 500));
+    cv::warpPerspective(img, result2, M, cv::Size(531, 1011));
     cv::namedWindow("Image1", cv::WINDOW_NORMAL);
     cv::namedWindow("Image2", cv::WINDOW_NORMAL);
     cv::imshow("Image1",result2);
